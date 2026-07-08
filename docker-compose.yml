@@ -1,0 +1,211 @@
+name: erpnext
+
+services:
+  backend:
+    image: frappe/erpnext:v15.55.0
+    container_name: erpnext-backend
+    restart: unless-stopped
+    networks:
+      - erpnext-network
+    env_file: /opt/docker/erpnext/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - assets:/home/frappe/frappe-bench/sites/assets
+
+  configurator:
+    image: frappe/erpnext:v15.55.0
+    container_name: erpnext-configurator
+    restart: "no"
+    networks:
+      - erpnext-network
+    depends_on:
+      - backend
+      - db
+      - redis-cache
+      - redis-queue
+    entrypoint: ["bash", "-c"]
+    command:
+      - >
+        ls -1 apps > sites/apps.txt;
+        bench set-config -g db_host $$DB_HOST;
+        bench set-config -gp db_port $$DB_PORT;
+        bench set-config -g redis_cache "redis://$$REDIS_CACHE";
+        bench set-config -g redis_queue "redis://$$REDIS_QUEUE";
+        bench set-config -g redis_socketio "redis://$$REDIS_QUEUE";
+        bench set-config -gp socketio_port $$SOCKETIO_PORT;
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      REDIS_CACHE: redis-cache:6379
+      REDIS_QUEUE: redis-queue:6379
+      SOCKETIO_PORT: "9000"
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - assets:/home/frappe/frappe-bench/sites/assets
+
+  create-site:
+    image: frappe/erpnext:v15.55.0
+    container_name: erpnext-create-site
+    restart: "no"
+    networks:
+      - erpnext-network
+    depends_on:
+      - db
+      - redis-cache
+      - redis-queue
+      - configurator
+    entrypoint: ["bash", "-c"]
+    env_file: /opt/docker/erpnext/.env
+    command:
+      - >
+        wait-for-it -t 120 db:3306;
+        wait-for-it -t 120 redis-cache:6379;
+        wait-for-it -t 120 redis-queue:6379;
+        export start=`date +%s`;
+        until [[ -n `grep -hs ^ sites/common_site_config.json | jq -r ".db_host // empty"` ]] &&
+              [[ -n `grep -hs ^ sites/common_site_config.json | jq -r ".redis_cache // empty"` ]] &&
+              [[ -n `grep -hs ^ sites/common_site_config.json | jq -r ".redis_queue // empty"` ]];
+        do
+          echo "Waiting for sites/common_site_config.json to be created";
+          sleep 5;
+          if (( `date +%s`-start > 120 )); then
+            echo "could not find sites/common_site_config.json with required keys";
+            exit 1;
+          fi;
+        done;
+        echo "sites/common_site_config.json found";
+        bench new-site --mariadb-user-host-login-scope='%' \
+          --admin-password=$$ADMIN_PASSWORD \
+          --db-root-username=root \
+          --db-root-password=$$MYSQL_ROOT_PASSWORD \
+          --install-app erpnext \
+          erp-cyber-stack.saifenterprise.com;
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - assets:/home/frappe/frappe-bench/sites/assets
+
+  db:
+    image: mariadb:10.6
+    container_name: erpnext-db
+    restart: unless-stopped
+    networks:
+      - erpnext-network
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+    env_file: /opt/docker/erpnext/.env
+    volumes:
+      - db:/var/lib/mysql
+
+  frontend:
+    image: frappe/erpnext:v15.55.0
+    container_name: erpnext-frontend
+    restart: unless-stopped
+    networks:
+      - erpnext-network
+    depends_on:
+      - backend
+      - websocket
+    command: ["nginx-entrypoint.sh"]
+    environment:
+      BACKEND: backend:8000
+      FRAPPE_SITE_NAME_HEADER: erp-cyber-stack.saifenterprise.com
+      SOCKETIO: websocket:9000
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+      PROXY_READ_TIMEOUT: 120
+      CLIENT_MAX_BODY_SIZE: 50m
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - assets:/home/frappe/frappe-bench/sites/assets
+    ports:
+      - "127.0.0.1:8001:8080"
+
+  queue-long:
+    image: frappe/erpnext:v15.55.0
+    container_name: erpnext-queue-long
+    restart: unless-stopped
+    networks:
+      - erpnext-network
+    command: ["bench", "worker", "--queue", "long,default"]
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - assets:/home/frappe/frappe-bench/sites/assets
+
+  queue-short:
+    image: frappe/erpnext:v15.55.0
+    container_name: erpnext-queue-short
+    restart: unless-stopped
+    networks:
+      - erpnext-network
+    command: ["bench", "worker", "--queue", "short"]
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - assets:/home/frappe/frappe-bench/sites/assets
+
+  redis-queue:
+    image: redis:6.2-alpine
+    container_name: erpnext-redis-queue
+    restart: unless-stopped
+    networks:
+      - erpnext-network
+    volumes:
+      - redis-queue:/data
+
+  redis-cache:
+    image: redis:6.2-alpine
+    container_name: erpnext-redis-cache
+    restart: unless-stopped
+    networks:
+      - erpnext-network
+    volumes:
+      - redis-cache:/data
+
+  scheduler:
+    image: frappe/erpnext:v15.55.0
+    container_name: erpnext-scheduler
+    restart: unless-stopped
+    networks:
+      - erpnext-network
+    command: ["bench", "schedule"]
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - assets:/home/frappe/frappe-bench/sites/assets
+
+  websocket:
+    image: frappe/erpnext:v15.55.0
+    container_name: erpnext-websocket
+    restart: unless-stopped
+    networks:
+      - erpnext-network
+    command: ["node", "/home/frappe/frappe-bench/apps/frappe/socketio.js"]
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - assets:/home/frappe/frappe-bench/sites/assets
+
+volumes:
+  assets:
+  db:
+  redis-cache:
+  redis-queue:
+  sites:
+  logs:
+
+networks:
+  erpnext-network:
+    name: erpnext-network
+    driver: bridge

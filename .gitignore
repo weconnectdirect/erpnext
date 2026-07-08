@@ -1,0 +1,6 @@
+.env
+*.env
+.env.*
+docker-compose.yml,1
+*.bak
+*.bak.*
