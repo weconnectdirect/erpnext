@@ -2,7 +2,7 @@ name: erpnext
 
 services:
   backend:
-    image: frappe/erpnext:v15.55.0
+    image: frappe/erpnext:v15.121.4
     container_name: erpnext-backend
     restart: unless-stopped
     networks:
@@ -14,10 +14,9 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
-      - assets:/home/frappe/frappe-bench/sites/assets
 
   configurator:
-    image: frappe/erpnext:v15.55.0
+    image: frappe/erpnext:v15.121.4
     container_name: erpnext-configurator
     restart: "no"
     networks:
@@ -46,10 +45,9 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
-      - assets:/home/frappe/frappe-bench/sites/assets
 
   create-site:
-    image: frappe/erpnext:v15.55.0
+    image: frappe/erpnext:v15.121.4
     container_name: erpnext-create-site
     restart: "no"
     networks:
@@ -88,7 +86,6 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
-      - assets:/home/frappe/frappe-bench/sites/assets
 
   db:
     image: mariadb:10.6
@@ -106,7 +103,7 @@ services:
       - db:/var/lib/mysql
 
   frontend:
-    image: frappe/erpnext:v15.55.0
+    image: frappe/erpnext:v15.121.4
     container_name: erpnext-frontend
     restart: unless-stopped
     networks:
@@ -127,12 +124,11 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
-      - assets:/home/frappe/frappe-bench/sites/assets
     ports:
       - "127.0.0.1:8001:8080"
 
   queue-long:
-    image: frappe/erpnext:v15.55.0
+    image: frappe/erpnext:v15.121.4
     container_name: erpnext-queue-long
     restart: unless-stopped
     networks:
@@ -141,10 +137,9 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
-      - assets:/home/frappe/frappe-bench/sites/assets
 
   queue-short:
-    image: frappe/erpnext:v15.55.0
+    image: frappe/erpnext:v15.121.4
     container_name: erpnext-queue-short
     restart: unless-stopped
     networks:
@@ -153,7 +148,6 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
-      - assets:/home/frappe/frappe-bench/sites/assets
 
   redis-queue:
     image: redis:6.2-alpine
@@ -174,7 +168,7 @@ services:
       - redis-cache:/data
 
   scheduler:
-    image: frappe/erpnext:v15.55.0
+    image: frappe/erpnext:v15.121.4
     container_name: erpnext-scheduler
     restart: unless-stopped
     networks:
@@ -183,10 +177,9 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
-      - assets:/home/frappe/frappe-bench/sites/assets
 
   websocket:
-    image: frappe/erpnext:v15.55.0
+    image: frappe/erpnext:v15.121.4
     container_name: erpnext-websocket
     restart: unless-stopped
     networks:
@@ -195,10 +188,8 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
-      - assets:/home/frappe/frappe-bench/sites/assets
 
 volumes:
-  assets:
   db:
   redis-cache:
   redis-queue:
