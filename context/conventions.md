@@ -2,7 +2,7 @@
 
 ## Changing config
 - Edit `docker-compose.yml`, check it with `docker compose config -q`, then apply with `docker compose up -d` (after approval).
-- Keep every `frappe/erpnext` image tag identical.
+- Keep every `erpnext-theme` image tag identical, and equal to the base tag in `theme/Dockerfile`. Services use `pull_policy: never`, so rebuild the image locally instead of pulling.
 - Keep `env_file` paths absolute (`/opt/docker/erpnext/.env`).
 - Put new secrets in `.env`, never inline in compose. Document the new key in `README.md` (key name only).
 - Make changes in the repo. Don't hand-edit files inside containers, because changes not stored in a volume are lost when the container is recreated.

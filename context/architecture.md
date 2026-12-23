@@ -14,14 +14,14 @@ backend, workers, scheduler ─▶ db (MariaDB 10.6) :3306
 
 | Service | Image | Role | Restart |
 |---|---|---|---|
-| backend | frappe/erpnext:v15.121.4 | Gunicorn web app | unless-stopped |
-| frontend | frappe/erpnext:v15.121.4 | nginx, serves assets and proxies to backend/websocket. Published on `127.0.0.1:8001` only | unless-stopped |
-| websocket | frappe/erpnext:v15.121.4 | socket.io realtime | unless-stopped |
-| queue-short | frappe/erpnext:v15.121.4 | RQ worker, `short` queue | unless-stopped |
-| queue-long | frappe/erpnext:v15.121.4 | RQ worker, `long,default` queues | unless-stopped |
-| scheduler | frappe/erpnext:v15.121.4 | `bench schedule` (cron jobs) | unless-stopped |
-| configurator | frappe/erpnext:v15.121.4 | One-shot. Writes `common_site_config.json` (db/redis/socketio) | no |
-| create-site | frappe/erpnext:v15.121.4 | One-shot. Ran `bench new-site` once. **Don't re-run** | no |
+| backend | erpnext-theme:v15.121.4 | Gunicorn web app | unless-stopped |
+| frontend | erpnext-theme:v15.121.4 | nginx, serves assets and proxies to backend/websocket. Published on `127.0.0.1:8001` only | unless-stopped |
+| websocket | erpnext-theme:v15.121.4 | socket.io realtime | unless-stopped |
+| queue-short | erpnext-theme:v15.121.4 | RQ worker, `short` queue | unless-stopped |
+| queue-long | erpnext-theme:v15.121.4 | RQ worker, `long,default` queues | unless-stopped |
+| scheduler | erpnext-theme:v15.121.4 | `bench schedule` (cron jobs) | unless-stopped |
+| configurator | erpnext-theme:v15.121.4 | One-shot. Writes `common_site_config.json` (db/redis/socketio) | no |
+| create-site | erpnext-theme:v15.121.4 | One-shot. Ran `bench new-site` once. **Don't re-run** | no |
 | db | mariadb:10.6 | Database (utf8mb4) | unless-stopped |
 | redis-cache / redis-queue | redis:6.2-alpine | Cache / queue | unless-stopped |
 

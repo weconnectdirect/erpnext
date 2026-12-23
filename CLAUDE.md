@@ -32,7 +32,7 @@ There is no application source code here, only infrastructure config:
 2. **Back up before you change anything risky:** `bench --site <site> backup --with-files`. See `docs/BACKUP-RESTORE.md`.
 3. **Never** run `docker compose down -v` or remove the `erpnext_db` / `erpnext_sites` volumes.
 4. **Secrets:** don't `cat .env`. When you need its keys, use `sed 's/=.*/=<redacted>/' .env`. Never commit `.env`.
-5. **One image tag for everything:** every `frappe/erpnext` service must use the same tag. Change all of them together.
+5. **One image tag for everything:** every service uses `erpnext-theme:<tag>`, and that tag must match the base tag in `theme/Dockerfile`. Change the Dockerfile and all services together, then rebuild the image (see `docs/UPGRADE.md`).
 6. **Don't bring back a named `assets` volume.** Assets ship inside the image. A persistent volume keeps stale CSS/JS after upgrades.
 7. Don't run `create-site` again. The site already exists, so running it would fail or cause damage.
 8. Host nginx and certbot are shared with many other sites. Run `sudo nginx -t` before any reload, and only touch `erp-cyber-stack.conf`.

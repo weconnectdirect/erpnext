@@ -1,6 +1,6 @@
 # Upgrading ERPNext
 
-The current image is `frappe/erpnext:v15.121.4`. It was upgraded from `v15.55.0`, and the `assets` volume was removed at the same time.
+The running image is `erpnext-theme:v15.121.4`, a local build of `frappe/erpnext:v15.121.4` plus the `erp_theme` app (see `THEME-AND-STAGING.md`). It was upgraded from `v15.55.0`, and the `assets` volume was removed at the same time.
 
 ## Procedure
 
@@ -11,14 +11,19 @@ The current image is `frappe/erpnext:v15.121.4`. It was upgraded from `v15.55.0`
    docker exec erpnext-backend bench --site erp-cyber-stack.saifenterprise.com backup --with-files
    ```
    Copy the backup off the volume before you continue.
-3. **Change every image tag** in `docker-compose.yml`. All `frappe/erpnext` services must match:
+3. **Change the base tag and every image tag.** Set the base in `theme/Dockerfile` (`FROM frappe/erpnext:vNEW`), then make
+   all `erpnext-theme` services in `docker-compose.yml` match:
    ```bash
-   sed -i 's#frappe/erpnext:v15\.[0-9.]*#frappe/erpnext:vNEW#' docker-compose.yml
-   grep -n 'frappe/erpnext:' docker-compose.yml
+   sed -i 's#^FROM frappe/erpnext:v15\.[0-9.]*#FROM frappe/erpnext:vNEW#' theme/Dockerfile
+   sed -i 's#erpnext-theme:v15\.[0-9.]*#erpnext-theme:vNEW#' docker-compose.yml
+   grep -n 'FROM' theme/Dockerfile
+   grep -n 'erpnext-theme:' docker-compose.yml
    ```
-4. **Pull and recreate:**
+4. **Build the image, then recreate.** The services use `pull_policy: never`, so `docker compose pull` does not
+   apply to them. Build the image locally first. If you skip the build, `up -d` fails with a missing image.
    ```bash
-   docker compose pull
+   docker build -t erpnext-theme:vNEW theme
+   docker compose config -q
    docker compose up -d
    ```
    Do not start `create-site`. `up -d` only recreates services whose config changed. The one-shot jobs exit straight away.
