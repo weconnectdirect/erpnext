@@ -81,7 +81,8 @@ docker exec erpnext-backend bench --site <site> install-app erp_theme
 docker exec erpnext-backend bench --site <site> clear-cache
 ```
 
-Production has not had the theme installed yet. Staging is the only place it runs for now.
+`erp_theme` is installed on the production site (`erp-cyber-stack.saifenterprise.com`), and production runs the
+`erpnext-theme` image. Check with `bench --site <site> list-apps`. Staging runs the same image on its own site.
 
 ## Adding the module package
 
