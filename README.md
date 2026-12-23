@@ -12,6 +12,8 @@ docker compose ps             # check status
 
 Open https://erp.saifenterprise.com and log in as `Administrator`. The password is `ADMIN_PASSWORD` in `.env`.
 
+Theme and staging: see `docs/THEME-AND-STAGING.md`.
+
 ## Layout
 
 ```

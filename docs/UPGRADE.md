@@ -30,6 +30,11 @@ The current image is `frappe/erpnext:v15.121.4`. It was upgraded from `v15.55.0`
    and check that `bench doctor` shows workers and the scheduler running.
 7. **Commit** the compose change: `git commit -am "chore: upgrade erpnext to vNEW"`.
 
+> **If the theme image is in use** (see `THEME-AND-STAGING.md`), the production services run `erpnext-theme:<tag>`
+> instead of `frappe/erpnext:<tag>`. Update the Dockerfile's base tag, rebuild the image with
+> `docker build -t erpnext-theme:vNEW theme`, and set every service to that tag. Do not switch back to the stock image
+> without checking that the theme is still needed.
+
 ## Why there is no `assets` volume
 
 Frappe images ship compiled JS/CSS in `sites/assets`. A named volume over that path keeps the **old**
