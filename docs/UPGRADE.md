@@ -26,7 +26,14 @@ The running image is `erpnext-theme:v15.121.4`, a local build of `frappe/erpnext
    docker compose config -q
    docker compose up -d
    ```
-   Do not start `create-site`. `up -d` only recreates services whose config changed. The one-shot jobs exit straight away.
+   `up -d` with no service names also starts the one-shot jobs, `configurator` and `create-site`. `create-site` refuses to
+   run because the site already exists, so it is harmless, but it leaves an exited container behind. Either name only the
+   long-running services, or remove the one-shot containers afterwards:
+   ```bash
+   docker compose up -d backend frontend websocket queue-short queue-long scheduler
+   docker compose rm -f configurator create-site
+   ```
+   `rm` removes only those two containers, never volumes. Never run `create-site` on purpose.
 5. **Migrate:**
    ```bash
    docker exec erpnext-backend bench --site erp-cyber-stack.saifenterprise.com migrate
