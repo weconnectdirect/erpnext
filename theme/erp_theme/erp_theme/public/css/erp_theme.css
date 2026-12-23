@@ -1,0 +1,81 @@
+/* ERP Theme: modern look for the Desk and login pages.
+ * Colours and radii live in variables so the palette can be changed in one place. */
+
+:root {
+  --erp-primary: #2563eb;
+  --erp-primary-hover: #1d4ed8;
+  --erp-surface: #ffffff;
+  --erp-canvas: #f4f6fb;
+  --erp-text: #0f172a;
+  --erp-muted: #64748b;
+  --erp-border: #e2e8f0;
+  --erp-radius: 12px;
+  --erp-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.06);
+  --erp-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Base */
+body {
+  font-family: var(--erp-font);
+  background: var(--erp-canvas);
+  color: var(--erp-text);
+}
+
+/* Desk: navbar and page layout */
+.navbar {
+  background: var(--erp-surface) !important;
+  border-bottom: 1px solid var(--erp-border);
+  box-shadow: none;
+}
+
+.page-head {
+  background: transparent;
+  border-bottom: none;
+}
+
+.page-title .title-text {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Cards and sections */
+.widget,
+.form-page .form-layout .section-body,
+.list-row-container,
+.frappe-card {
+  background: var(--erp-surface);
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius);
+  box-shadow: var(--erp-shadow);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--erp-primary);
+  border-color: var(--erp-primary);
+  border-radius: 8px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--erp-primary-hover);
+  border-color: var(--erp-primary-hover);
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 8px;
+  border-color: var(--erp-border);
+}
+
+.form-control:focus {
+  border-color: var(--erp-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Login page card */
+.page-card {
+  border-radius: calc(var(--erp-radius) + 4px);
+  box-shadow: var(--erp-shadow);
+  border: 1px solid var(--erp-border);
+}
