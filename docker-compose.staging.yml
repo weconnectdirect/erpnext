@@ -1,0 +1,122 @@
+# Staging stack for the ERP theme (erp_theme). Separate project from production.
+#   Own database, Redis, sites and logs volumes. Frontend on 127.0.0.1:8002 only.
+#   No queue workers or scheduler: staging runs no background jobs and sends no scheduled mail.
+#
+#   docker compose -p erpnext-staging -f docker-compose.staging.yml up -d <service>
+#
+# Uses the custom image built from theme/ (stock v15.121.4 + erp_theme).
+name: erpnext-staging
+
+x-app: &app
+  image: erpnext-theme:v15.121.4
+  restart: unless-stopped
+  networks:
+    - staging-network
+  volumes:
+    - staging_sites:/home/frappe/frappe-bench/sites
+    - staging_logs:/home/frappe/frappe-bench/logs
+
+services:
+  db-staging:
+    image: mariadb:10.6
+    container_name: erpnext-staging-db
+    restart: unless-stopped
+    networks:
+      - staging-network
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+    env_file: /opt/docker/erpnext/.env
+    volumes:
+      - staging_db:/var/lib/mysql
+
+  redis-cache-staging:
+    image: redis:6.2-alpine
+    container_name: erpnext-staging-redis-cache
+    restart: unless-stopped
+    networks:
+      - staging-network
+    volumes:
+      - staging_redis_cache:/data
+
+  redis-queue-staging:
+    image: redis:6.2-alpine
+    container_name: erpnext-staging-redis-queue
+    restart: unless-stopped
+    networks:
+      - staging-network
+    volumes:
+      - staging_redis_queue:/data
+
+  configurator-staging:
+    <<: *app
+    container_name: erpnext-staging-configurator
+    restart: "no"
+    depends_on:
+      - db-staging
+      - redis-cache-staging
+      - redis-queue-staging
+    entrypoint: ["bash", "-c"]
+    command:
+      - >
+        ls -1 apps > sites/apps.txt;
+        bench set-config -g db_host $$DB_HOST;
+        bench set-config -gp db_port $$DB_PORT;
+        bench set-config -g redis_cache "redis://$$REDIS_CACHE";
+        bench set-config -g redis_queue "redis://$$REDIS_QUEUE";
+        bench set-config -g redis_socketio "redis://$$REDIS_QUEUE";
+        bench set-config -gp socketio_port $$SOCKETIO_PORT;
+    environment:
+      DB_HOST: db-staging
+      DB_PORT: "3306"
+      REDIS_CACHE: redis-cache-staging:6379
+      REDIS_QUEUE: redis-queue-staging:6379
+      SOCKETIO_PORT: "9000"
+
+  backend-staging:
+    <<: *app
+    container_name: erpnext-staging-backend
+    env_file: /opt/docker/erpnext/.env
+    environment:
+      DB_HOST: db-staging
+      DB_PORT: "3306"
+    depends_on:
+      - configurator-staging
+
+  websocket-staging:
+    <<: *app
+    container_name: erpnext-staging-websocket
+    command: ["node", "/home/frappe/frappe-bench/apps/frappe/socketio.js"]
+    depends_on:
+      - configurator-staging
+
+  frontend-staging:
+    <<: *app
+    container_name: erpnext-staging-frontend
+    command: ["nginx-entrypoint.sh"]
+    environment:
+      BACKEND: backend-staging:8000
+      FRAPPE_SITE_NAME_HEADER: erp-staging.internal
+      SOCKETIO: websocket-staging:9000
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+      PROXY_READ_TIMEOUT: 120
+      CLIENT_MAX_BODY_SIZE: 50m
+    depends_on:
+      - backend-staging
+      - websocket-staging
+    ports:
+      - "127.0.0.1:8002:8080"
+
+volumes:
+  staging_db:
+  staging_redis_cache:
+  staging_redis_queue:
+  staging_sites:
+  staging_logs:
+
+networks:
+  staging-network:
