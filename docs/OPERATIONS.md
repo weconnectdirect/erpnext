@@ -62,6 +62,6 @@ docker exec -it erpnext-db mariadb -uroot -p      # prompts for MARIADB_ROOT_PAS
 
 ```bash
 curl -sI http://127.0.0.1:8001 | head -1                      # frontend container
-curl -s https://erp-cyber-stack.saifenterprise.com/api/method/ping   # {"message":"pong"}
+curl -s https://erp.saifenterprise.com/api/method/ping   # {"message":"pong"}
 docker exec erpnext-backend bench --site $SITE doctor
 ```

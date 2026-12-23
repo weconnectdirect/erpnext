@@ -15,7 +15,7 @@ There is no application source code here, only infrastructure config:
 | `docs/` | Human runbooks (operations, upgrades, backups, troubleshooting) |
 | `context/` | Background context for Claude (architecture, environment, conventions) |
 
-- Site: `erp-cyber-stack.saifenterprise.com`
+- Site: `erp-cyber-stack.saifenterprise.com` (public: `erp.saifenterprise.com`)
 - Public entry: host nginx (`/etc/nginx/sites-available/erp-cyber-stack.conf`) → `127.0.0.1:8001` → `erpnext-frontend:8080`
 - Compose project name: `erpnext` (volumes are `erpnext_<name>`)
 

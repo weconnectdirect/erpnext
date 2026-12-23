@@ -11,7 +11,7 @@
 | Long report times out | Proxy timeout | Raise `PROXY_READ_TIMEOUT` (compose, now 120) and `proxy_read_timeout` (nginx, now 300) |
 | DB connection errors | `db` down or the config is missing | `docker compose logs db`. Re-run `docker compose up configurator` |
 | "Pending migrations" / schema errors after upgrade | `migrate` was not run | `bench --site $SITE migrate` |
-| Certificate warning | Cert doesn't cover this hostname | `sudo certbot certificates`. The SAN list must include `erp-cyber-stack.saifenterprise.com` |
+| Certificate warning | Cert doesn't cover this hostname | `sudo certbot certificates`. The certificate for the name in use must cover it: `erp.saifenterprise.com` (own cert) or `erp-cyber-stack.saifenterprise.com` (`fmb-hq` shared cert) |
 
 ## Useful diagnostics
 

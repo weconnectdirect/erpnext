@@ -1,6 +1,6 @@
 # ERPNext (Docker Compose)
 
-A production ERPNext v15 stack for **erp-cyber-stack.saifenterprise.com**.
+A production ERPNext v15 stack for **erp.saifenterprise.com** (also reachable at erp-cyber-stack.saifenterprise.com). The Frappe site name stays `erp-cyber-stack.saifenterprise.com`.
 
 ## Quick start
 
@@ -10,7 +10,7 @@ docker compose up -d          # start / apply compose changes
 docker compose ps             # check status
 ```
 
-Open https://erp-cyber-stack.saifenterprise.com and log in as `Administrator`. The password is `ADMIN_PASSWORD` in `.env`.
+Open https://erp.saifenterprise.com and log in as `Administrator`. The password is `ADMIN_PASSWORD` in `.env`.
 
 ## Layout
 
