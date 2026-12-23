@@ -3,6 +3,7 @@ name: erpnext
 services:
   backend:
     image: erpnext-theme:v15.121.4
+    pull_policy: never
     container_name: erpnext-backend
     restart: unless-stopped
     networks:
@@ -17,6 +18,7 @@ services:
 
   configurator:
     image: erpnext-theme:v15.121.4
+    pull_policy: never
     container_name: erpnext-configurator
     restart: "no"
     networks:
@@ -48,6 +50,7 @@ services:
 
   create-site:
     image: erpnext-theme:v15.121.4
+    pull_policy: never
     container_name: erpnext-create-site
     restart: "no"
     networks:
@@ -104,6 +107,7 @@ services:
 
   frontend:
     image: erpnext-theme:v15.121.4
+    pull_policy: never
     container_name: erpnext-frontend
     restart: unless-stopped
     networks:
@@ -129,6 +133,7 @@ services:
 
   queue-long:
     image: erpnext-theme:v15.121.4
+    pull_policy: never
     container_name: erpnext-queue-long
     restart: unless-stopped
     networks:
@@ -140,6 +145,7 @@ services:
 
   queue-short:
     image: erpnext-theme:v15.121.4
+    pull_policy: never
     container_name: erpnext-queue-short
     restart: unless-stopped
     networks:
@@ -169,6 +175,7 @@ services:
 
   scheduler:
     image: erpnext-theme:v15.121.4
+    pull_policy: never
     container_name: erpnext-scheduler
     restart: unless-stopped
     networks:
@@ -180,6 +187,7 @@ services:
 
   websocket:
     image: erpnext-theme:v15.121.4
+    pull_policy: never
     container_name: erpnext-websocket
     restart: unless-stopped
     networks:
