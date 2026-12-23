@@ -42,6 +42,6 @@ The `erpnext-network` bridge network has a fixed name. Only `frontend` publishes
 
 ## Installed apps
 
-Production: `frappe` and `erpnext`, with no custom apps yet. Staging and the theme are described in `docs/THEME-AND-STAGING.md`.
+Production: `frappe`, `erpnext` and `erp_theme`, on the custom image `erpnext-theme:v15.121.4`. See `docs/THEME-AND-STAGING.md`.
 The `erp_theme` app is built into the custom image `erpnext-theme` from `theme/Dockerfile`. Staging runs as a separate
 Compose project (`docker-compose.staging.yml`) with its own database and volumes.
