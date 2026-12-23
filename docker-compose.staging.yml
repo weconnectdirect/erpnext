@@ -9,6 +9,7 @@ name: erpnext-staging
 
 x-app: &app
   image: erpnext-theme:v15.121.4
+  pull_policy: never
   restart: unless-stopped
   networks:
     - staging-network
