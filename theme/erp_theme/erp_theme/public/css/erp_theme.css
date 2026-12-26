@@ -147,7 +147,7 @@ body > .skiptranslate iframe { display: none !important; }
 body { top: 0 !important; }
 
 /* Dark mode: swap the palette for our variables and Frappe's colour variables */
-[data-theme="dark"] {
+[data-erp-theme="dark"] {
   --erp-surface: #0f172a;
   --erp-canvas: #020617;
   --erp-text: #e2e8f0;
@@ -163,11 +163,11 @@ body { top: 0 !important; }
   --border-color: var(--erp-border);
   --fg-hover-color: #1e293b;
 }
-[data-theme="dark"] body { background: var(--erp-canvas); color: var(--erp-text); }
-[data-theme="dark"] .form-control,
-[data-theme="dark"] .frappe-control input,
-[data-theme="dark"] .frappe-control select,
-[data-theme="dark"] .frappe-control textarea { background: #0b1220; color: var(--erp-text); border-color: var(--erp-border); }
+[data-erp-theme="dark"] body { background: var(--erp-canvas); color: var(--erp-text); }
+[data-erp-theme="dark"] .form-control,
+[data-erp-theme="dark"] .frappe-control input,
+[data-erp-theme="dark"] .frappe-control select,
+[data-erp-theme="dark"] .frappe-control textarea { background: #0b1220; color: var(--erp-text); border-color: var(--erp-border); }
 
 /* Mobile mode: larger touch targets, one column, full-width buttons */
 .erp-mobile .btn { min-height: 44px; font-size: 16px; }
@@ -187,29 +187,29 @@ body { top: 0 !important; }
 }
 
 /* Dark mode: cards, navbar, links and secondary buttons (Frappe hardcodes white and grey here) */
-[data-theme="dark"] .navbar,
-[data-theme="dark"] .page-card,
-[data-theme="dark"] .frappe-card,
-[data-theme="dark"] .widget,
-[data-theme="dark"] .list-row-container {
+[data-erp-theme="dark"] .navbar,
+[data-erp-theme="dark"] .page-card,
+[data-erp-theme="dark"] .frappe-card,
+[data-erp-theme="dark"] .widget,
+[data-erp-theme="dark"] .list-row-container {
   background: var(--erp-surface) !important;
   color: var(--erp-text) !important;
   border-color: var(--erp-border) !important;
 }
-[data-theme="dark"] .navbar a,
-[data-theme="dark"] .navbar-brand,
-[data-theme="dark"] .page-card-head,
-[data-theme="dark"] .page-card .page-title,
-[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
-[data-theme="dark"] label { color: var(--erp-text) !important; }
-[data-theme="dark"] .btn-login-option,
-[data-theme="dark"] .btn-default,
-[data-theme="dark"] .btn-secondary {
+[data-erp-theme="dark"] .navbar a,
+[data-erp-theme="dark"] .navbar-brand,
+[data-erp-theme="dark"] .page-card-head,
+[data-erp-theme="dark"] .page-card .page-title,
+[data-erp-theme="dark"] h1, [data-erp-theme="dark"] h2, [data-erp-theme="dark"] h3,
+[data-erp-theme="dark"] label { color: var(--erp-text) !important; }
+[data-erp-theme="dark"] .btn-login-option,
+[data-erp-theme="dark"] .btn-default,
+[data-erp-theme="dark"] .btn-secondary {
   background: #1e293b !important;
   color: var(--erp-text) !important;
   border-color: #334155 !important;
 }
-[data-theme="dark"] .forgot-password,
-[data-theme="dark"] .for-login a,
-[data-theme="dark"] .page-card a:not(.btn) { color: #93c5fd !important; }
-[data-theme="dark"] .form-control { background: #0b1220 !important; color: var(--erp-text) !important; }
+[data-erp-theme="dark"] .forgot-password,
+[data-erp-theme="dark"] .for-login a,
+[data-erp-theme="dark"] .page-card a:not(.btn) { color: #93c5fd !important; }
+[data-erp-theme="dark"] .form-control { background: #0b1220 !important; color: var(--erp-text) !important; }

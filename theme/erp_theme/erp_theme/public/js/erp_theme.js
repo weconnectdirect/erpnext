@@ -20,7 +20,7 @@
 
   function applyPrefs() {
     var p = prefs();
-    document.documentElement.setAttribute("data-theme", p.dark ? "dark" : "light");
+    document.documentElement.setAttribute("data-erp-theme", p.dark ? "dark" : "light");
     document.body && document.body.classList.toggle("erp-mobile", !!p.mobile);
   }
 
@@ -77,11 +77,12 @@
     host.style.display = "none";
 
     bar.appendChild(sel);
-    bar.appendChild(button("Dark", "Toggle light and dark mode", function () {
+    var pNow = prefs();
+    bar.appendChild(button(pNow.dark ? "Light" : "Dark", "Toggle light and dark mode", function () {
       var p = prefs(); p.dark = !p.dark; save(p); applyPrefs();
       this.textContent = p.dark ? "Light" : "Dark";
     }));
-    bar.appendChild(button("Mobile", "Toggle mobile layout", function () {
+    bar.appendChild(button(pNow.mobile ? "Desktop" : "Mobile", "Toggle mobile layout", function () {
       var p = prefs(); p.mobile = !p.mobile; save(p); applyPrefs();
       this.textContent = p.mobile ? "Desktop" : "Mobile";
     }));
