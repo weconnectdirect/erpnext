@@ -55,7 +55,7 @@
     return b;
   }
 
-  function buildToolbar() {
+  function buildToolbar(withTranslate) {
     if (document.getElementById("erp-theme-toolbar")) return;
     var bar = document.createElement("div");
     bar.id = "erp-theme-toolbar";
@@ -76,7 +76,7 @@
     host.id = "erp_theme_translate_host";
     host.style.display = "none";
 
-    bar.appendChild(sel);
+    if (withTranslate) bar.appendChild(sel);
     var pNow = prefs();
     bar.appendChild(button(pNow.dark ? "Light" : "Dark", "Toggle light and dark mode", function () {
       var p = prefs(); p.dark = !p.dark; save(p); applyPrefs();
@@ -86,14 +86,20 @@
       var p = prefs(); p.mobile = !p.mobile; save(p); applyPrefs();
       this.textContent = p.mobile ? "Desktop" : "Mobile";
     }));
-    bar.appendChild(host);
+    if (withTranslate) bar.appendChild(host);
     document.body.appendChild(bar);
+  }
+
+  // Google Translate is only offered on the login and public pages, so Desk
+  // record text (customers, suppliers, amounts) is never sent to Google.
+  function onDesk() {
+    return location.pathname === "/app" || location.pathname.indexOf("/app/") === 0;
   }
 
   function init() {
     applyPrefs();
-    buildToolbar();
-    loadTranslate();
+    buildToolbar(!onDesk());
+    if (!onDesk()) loadTranslate();
   }
 
   if (document.readyState === "loading") {

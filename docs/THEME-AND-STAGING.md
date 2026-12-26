@@ -89,3 +89,11 @@ docker exec erpnext-backend bench --site <site> clear-cache
 Frappe imports each `modules.txt` entry as `<app>.<module>`. The `ERP Theme` entry maps to `erp_theme.erp_theme`,
 so the app needs the package `theme/erp_theme/erp_theme/erp_theme/`. The Dockerfile also links the static files into
 `assets/erp_theme`. Without that link, `/assets/erp_theme/...` returns 404 and the theme doesn't load.
+
+## Theme controls and outbound traffic
+
+The theme adds a toolbar with Dark, Mobile and (on the login and public pages only) a Google Translate language picker.
+
+- **Google Translate** loads `translate.google.com` on the login and public pages. Only the public pages send page text to Google when a language is picked. The Desk (`/app`) never loads the Translate script or shows the picker, so Desk data is not sent to Google. If the host blocks outbound traffic to Google, the picker fails silently and the rest of the theme still works.
+- **Dark and Mobile** use only the browser's local storage. They make no network calls.
+- The stylesheet and script URLs carry a version (`?v=N` in `theme/erp_theme/erp_theme/hooks.py`). Bump N whenever either file changes, or browsers keep the old copy.
