@@ -1,21 +1,27 @@
 /* ERP Theme: modern look for the Desk and login pages.
- * Colours and radii live in variables so the palette can be changed in one place. */
+ * Colours, radii and shadows live in variables so the palette can be changed in one place. */
 
 :root {
-  --erp-primary: #2563eb;
-  --erp-primary-hover: #1d4ed8;
+  --erp-primary: #6366f1;
+  --erp-primary-hover: #4f46e5;
+  --erp-accent: #8b5cf6;
+  --erp-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --erp-gradient-hover: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
   --erp-surface: #ffffff;
-  --erp-canvas: #f4f6fb;
-  --erp-text: #0f172a;
-  --erp-muted: #64748b;
-  --erp-border: #e2e8f0;
-  --erp-radius: 12px;
-  --erp-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.06);
+  --erp-glass: rgba(255, 255, 255, 0.72);
+  --erp-canvas: #f5f7ff;
+  --erp-text: #111827;
+  --erp-muted: #6b7280;
+  --erp-border: #e5e7eb;
+  --erp-radius: 16px;
+  --erp-radius-sm: 10px;
+  --erp-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(79, 70, 229, 0.08);
+  --erp-shadow-lg: 0 2px 4px rgba(17, 24, 39, 0.04), 0 20px 48px rgba(79, 70, 229, 0.14);
+  --erp-ring: 0 0 0 4px rgba(99, 102, 241, 0.18);
   --erp-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Frappe's desk reads its own variables for colours (defaults are black and white).
- * Map them to the palette above so buttons, navbar and backgrounds pick it up. */
+/* Frappe's desk reads its own variables for colours (defaults are black and white). */
 :root {
   --primary-color: var(--erp-primary);
   --primary: var(--erp-primary);
@@ -25,35 +31,44 @@
   --card-bg: var(--erp-surface);
   --bg-light-gray: var(--erp-canvas);
   --border-color: var(--erp-border);
-  --fg-hover-color: var(--erp-canvas);
+  --fg-hover-color: #eef2ff;
 }
 
-/* Frappe's bundle hardcodes primary buttons (#171717), so the variables above don't reach them. */
+/* Frappe's bundle hardcodes primary buttons (#171717), so use !important to win. */
 .btn-primary {
-  background-color: var(--erp-primary) !important;
-  border-color: var(--erp-primary) !important;
+  background: var(--erp-gradient) !important;
+  border: none !important;
+  border-radius: var(--erp-radius-sm) !important;
   color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.32) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
-
 .btn-primary:hover,
 .btn-primary:focus,
 .btn-primary:active {
-  background-color: var(--erp-primary-hover) !important;
-  border-color: var(--erp-primary-hover) !important;
+  background: var(--erp-gradient-hover) !important;
   color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(99, 102, 241, 0.4) !important;
 }
 
-/* Base */
+/* Base: soft mesh background */
 body {
   font-family: var(--erp-font);
-  background: var(--erp-canvas);
   color: var(--erp-text);
+  background-color: var(--erp-canvas);
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(99, 102, 241, 0.14) 0, transparent 38%),
+    radial-gradient(circle at 96% 8%, rgba(139, 92, 246, 0.12) 0, transparent 36%);
+  background-attachment: fixed;
 }
 
-/* Desk: navbar and page layout */
+/* Desk: glass navbar and page layout */
 .navbar {
-  background: var(--erp-surface) !important;
-  border-bottom: 1px solid var(--erp-border);
+  background: var(--erp-glass) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.8);
   box-shadow: none;
 }
 
@@ -63,8 +78,8 @@ body {
 }
 
 .page-title .title-text {
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 /* Cards and sections */
@@ -78,35 +93,26 @@ body {
   box-shadow: var(--erp-shadow);
 }
 
-/* Buttons */
-.btn-primary {
-  background: var(--erp-primary);
-  border-color: var(--erp-primary);
-  border-radius: 8px;
-}
-
-.btn-primary:hover,
-.btn-primary:focus {
-  background: var(--erp-primary-hover);
-  border-color: var(--erp-primary-hover);
-}
-
 /* Inputs */
 .form-control {
-  border-radius: 8px;
+  border-radius: var(--erp-radius-sm);
   border-color: var(--erp-border);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .form-control:focus {
   border-color: var(--erp-primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: var(--erp-ring);
 }
 
-/* Login page card */
+/* Login page card: frosted panel */
 .page-card {
-  border-radius: calc(var(--erp-radius) + 4px);
-  box-shadow: var(--erp-shadow);
-  border: 1px solid var(--erp-border);
+  border-radius: 20px;
+  box-shadow: var(--erp-shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: var(--erp-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 /* Controls toolbar (Translate, Dark, Mobile) */
@@ -118,56 +124,69 @@ body {
   display: flex;
   gap: 8px;
   align-items: center;
-  background: var(--erp-surface);
-  border: 1px solid var(--erp-border);
-  border-radius: var(--erp-radius);
-  box-shadow: var(--erp-shadow);
-  padding: 8px;
+  background: var(--erp-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 999px;
+  box-shadow: var(--erp-shadow-lg);
+  padding: 6px 8px;
 }
 .erp-theme-select {
   border: 1px solid var(--erp-border);
-  border-radius: 8px;
-  padding: 4px 8px;
+  border-radius: 999px;
+  padding: 4px 10px;
   background: var(--erp-surface);
   color: var(--erp-text);
   font-family: var(--erp-font);
 }
 .erp-theme-btn {
-  border: 1px solid var(--erp-border);
-  border-radius: 8px;
-  padding: 4px 12px;
-  background: var(--erp-primary);
+  border: none;
+  border-radius: 999px;
+  padding: 5px 14px;
+  background: var(--erp-gradient);
   color: #ffffff;
   font-family: var(--erp-font);
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
-.erp-theme-btn:hover { background: var(--erp-primary-hover); }
+.erp-theme-btn:hover { background: var(--erp-gradient-hover); }
 /* Hide Google's injected top banner and keep the page layout stable */
 body > .skiptranslate iframe { display: none !important; }
 body { top: 0 !important; }
 
 /* Dark mode: swap the palette for our variables and Frappe's colour variables */
 [data-erp-theme="dark"] {
-  --erp-surface: #0f172a;
-  --erp-canvas: #020617;
-  --erp-text: #e2e8f0;
-  --erp-muted: #94a3b8;
-  --erp-border: #1e293b;
-  --erp-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35);
-  --primary-color: var(--erp-primary);
+  --erp-surface: #141831;
+  --erp-glass: rgba(20, 24, 49, 0.78);
+  --erp-canvas: #0a0c1d;
+  --erp-text: #e5e7eb;
+  --erp-muted: #9ca3af;
+  --erp-border: #262b4a;
+  --erp-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --erp-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 20px 48px rgba(0, 0, 0, 0.5);
+  --erp-ring: 0 0 0 4px rgba(129, 140, 248, 0.25);
+  --primary-color: #818cf8;
   --fg-color: var(--erp-text);
   --bg-color: var(--erp-canvas);
   --navbar-bg: var(--erp-surface);
   --card-bg: var(--erp-surface);
-  --bg-light-gray: #0b1220;
+  --bg-light-gray: #0f1328;
   --border-color: var(--erp-border);
-  --fg-hover-color: #1e293b;
+  --fg-hover-color: #1e2344;
 }
-[data-erp-theme="dark"] body { background: var(--erp-canvas); color: var(--erp-text); }
+[data-erp-theme="dark"] body {
+  background-color: var(--erp-canvas);
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(99, 102, 241, 0.18) 0, transparent 38%),
+    radial-gradient(circle at 96% 8%, rgba(139, 92, 246, 0.14) 0, transparent 36%);
+  color: var(--erp-text);
+}
 [data-erp-theme="dark"] .form-control,
 [data-erp-theme="dark"] .frappe-control input,
 [data-erp-theme="dark"] .frappe-control select,
-[data-erp-theme="dark"] .frappe-control textarea { background: #0b1220; color: var(--erp-text); border-color: var(--erp-border); }
+[data-erp-theme="dark"] .frappe-control textarea { background: #0d1129 !important; color: var(--erp-text); border-color: var(--erp-border); }
 
 /* Mobile mode: larger touch targets, one column, full-width buttons */
 .erp-mobile .btn { min-height: 44px; font-size: 16px; }
@@ -200,16 +219,16 @@ body { top: 0 !important; }
 [data-erp-theme="dark"] .navbar-brand,
 [data-erp-theme="dark"] .page-card-head,
 [data-erp-theme="dark"] .page-card .page-title,
-[data-erp-theme="dark"] h1, [data-erp-theme="dark"] h2, [data-erp-theme="dark"] h3,
+[data-erp-theme="dark"] h1, [data-erp-theme="dark"] h2, [data-erp-theme="dark"] h3, [data-erp-theme="dark"] h4,
 [data-erp-theme="dark"] label { color: var(--erp-text) !important; }
 [data-erp-theme="dark"] .btn-login-option,
 [data-erp-theme="dark"] .btn-default,
 [data-erp-theme="dark"] .btn-secondary {
-  background: #1e293b !important;
+  background: #1d2245 !important;
   color: var(--erp-text) !important;
-  border-color: #334155 !important;
+  border-color: #2e3560 !important;
 }
 [data-erp-theme="dark"] .forgot-password,
 [data-erp-theme="dark"] .for-login a,
-[data-erp-theme="dark"] .page-card a:not(.btn) { color: #93c5fd !important; }
-[data-erp-theme="dark"] .form-control { background: #0b1220 !important; color: var(--erp-text) !important; }
+[data-erp-theme="dark"] .page-card a:not(.btn) { color: #a5b4fc !important; }
+[data-erp-theme="dark"] .form-control { background: #0d1129 !important; color: var(--erp-text) !important; }
