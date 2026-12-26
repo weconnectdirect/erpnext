@@ -108,3 +108,108 @@ body {
   box-shadow: var(--erp-shadow);
   border: 1px solid var(--erp-border);
 }
+
+/* Controls toolbar (Translate, Dark, Mobile) */
+#erp-theme-toolbar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1100;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--erp-surface);
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius);
+  box-shadow: var(--erp-shadow);
+  padding: 8px;
+}
+.erp-theme-select {
+  border: 1px solid var(--erp-border);
+  border-radius: 8px;
+  padding: 4px 8px;
+  background: var(--erp-surface);
+  color: var(--erp-text);
+  font-family: var(--erp-font);
+}
+.erp-theme-btn {
+  border: 1px solid var(--erp-border);
+  border-radius: 8px;
+  padding: 4px 12px;
+  background: var(--erp-primary);
+  color: #ffffff;
+  font-family: var(--erp-font);
+  cursor: pointer;
+}
+.erp-theme-btn:hover { background: var(--erp-primary-hover); }
+/* Hide Google's injected top banner and keep the page layout stable */
+body > .skiptranslate iframe { display: none !important; }
+body { top: 0 !important; }
+
+/* Dark mode: swap the palette for our variables and Frappe's colour variables */
+[data-theme="dark"] {
+  --erp-surface: #0f172a;
+  --erp-canvas: #020617;
+  --erp-text: #e2e8f0;
+  --erp-muted: #94a3b8;
+  --erp-border: #1e293b;
+  --erp-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35);
+  --primary-color: var(--erp-primary);
+  --fg-color: var(--erp-text);
+  --bg-color: var(--erp-canvas);
+  --navbar-bg: var(--erp-surface);
+  --card-bg: var(--erp-surface);
+  --bg-light-gray: #0b1220;
+  --border-color: var(--erp-border);
+  --fg-hover-color: #1e293b;
+}
+[data-theme="dark"] body { background: var(--erp-canvas); color: var(--erp-text); }
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .frappe-control input,
+[data-theme="dark"] .frappe-control select,
+[data-theme="dark"] .frappe-control textarea { background: #0b1220; color: var(--erp-text); border-color: var(--erp-border); }
+
+/* Mobile mode: larger touch targets, one column, full-width buttons */
+.erp-mobile .btn { min-height: 44px; font-size: 16px; }
+.erp-mobile .form-control { min-height: 44px; font-size: 16px; }
+.erp-mobile .page-head { padding-left: 12px; padding-right: 12px; }
+.erp-mobile .layout-main-section { padding: 12px; }
+.erp-mobile .layout-side-section { display: none; }
+.erp-mobile .frappe-card,
+.erp-mobile .widget { margin-bottom: 12px; }
+.erp-mobile .for-login .page-card { max-width: 100% !important; margin: 0 12px; }
+.erp-mobile #erp-theme-toolbar { left: 12px; right: 12px; justify-content: space-between; }
+
+/* Phones without the mobile toggle: same stacking as above */
+@media (max-width: 640px) {
+  #erp-theme-toolbar { left: 12px; right: 12px; justify-content: space-between; }
+  .for-login .page-card { max-width: 100% !important; margin: 0 12px; }
+}
+
+/* Dark mode: cards, navbar, links and secondary buttons (Frappe hardcodes white and grey here) */
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .page-card,
+[data-theme="dark"] .frappe-card,
+[data-theme="dark"] .widget,
+[data-theme="dark"] .list-row-container {
+  background: var(--erp-surface) !important;
+  color: var(--erp-text) !important;
+  border-color: var(--erp-border) !important;
+}
+[data-theme="dark"] .navbar a,
+[data-theme="dark"] .navbar-brand,
+[data-theme="dark"] .page-card-head,
+[data-theme="dark"] .page-card .page-title,
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] label { color: var(--erp-text) !important; }
+[data-theme="dark"] .btn-login-option,
+[data-theme="dark"] .btn-default,
+[data-theme="dark"] .btn-secondary {
+  background: #1e293b !important;
+  color: var(--erp-text) !important;
+  border-color: #334155 !important;
+}
+[data-theme="dark"] .forgot-password,
+[data-theme="dark"] .for-login a,
+[data-theme="dark"] .page-card a:not(.btn) { color: #93c5fd !important; }
+[data-theme="dark"] .form-control { background: #0b1220 !important; color: var(--erp-text) !important; }

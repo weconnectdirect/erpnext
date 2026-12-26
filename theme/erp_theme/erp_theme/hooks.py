@@ -7,8 +7,11 @@ app_license = "MIT"
 
 # Loaded in the Desk (the app screens).
 # The ?v= query forces browsers to fetch the file again after each change.
-# Bump it whenever erp_theme.css changes.
-app_include_css = "/assets/erp_theme/css/erp_theme.css?v=2"
+# Bump it whenever erp_theme.css or erp_theme.js changes.
+app_include_css = "/assets/erp_theme/css/erp_theme.css?v=4"
+# Translate, dark and mobile controls
+app_include_js = "/assets/erp_theme/js/erp_theme.js?v=4"
 
 # Loaded on website and login pages
-web_include_css = "/assets/erp_theme/css/erp_theme.css?v=2"
+web_include_css = "/assets/erp_theme/css/erp_theme.css?v=4"
+web_include_js = "/assets/erp_theme/js/erp_theme.js?v=4"
